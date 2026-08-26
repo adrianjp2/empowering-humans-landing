@@ -183,7 +183,7 @@ export default function ModulesTabs() {
 
         {/* Grid Animado de Módulos (2 Columnas en Móvil / 3 en Desktop como en el Mockup) */}
         <motion.div layout className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             {filteredModules.map((module) => {
               const Icon = module.icon;
               return (

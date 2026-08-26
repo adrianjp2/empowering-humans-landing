@@ -44,19 +44,19 @@ export default function Footer() {
           {/* Enlaces Legales */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-[11px] sm:text-xs text-zinc-400">
             <Link
-              href="#aviso-legal"
+              href="/aviso-legal"
               className="hover:text-white transition-colors duration-200 py-1"
             >
               Aviso Legal
             </Link>
             <Link
-              href="#privacidad"
+              href="/privacidad"
               className="hover:text-white transition-colors duration-200 py-1"
             >
               Política de Privacidad
             </Link>
             <Link
-              href="#cookies"
+              href="/cookies"
               className="hover:text-white transition-colors duration-200 py-1"
             >
               Política de Cookies
