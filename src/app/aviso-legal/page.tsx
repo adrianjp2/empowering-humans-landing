@@ -11,7 +11,7 @@ export const metadata = {
 export default function LegalNoticePage() {
   return (
     <div className="min-h-screen bg-[#0a0b0f] text-zinc-300 flex flex-col selection:bg-[#ff4d6d] selection:text-white">
-      
+
       {/* Header Superior Simplificado */}
       <header className="border-b border-zinc-800/80 bg-[#0d0e12]/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
@@ -36,7 +36,7 @@ export default function LegalNoticePage() {
 
       {/* Contenido Legal */}
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        
+
         <div className="mb-10 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs font-semibold text-[#ff4d6d] mb-4">
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -51,7 +51,7 @@ export default function LegalNoticePage() {
         </div>
 
         <div className="space-y-8 text-sm sm:text-base leading-relaxed bg-[#141620]/60 border border-zinc-800/80 rounded-2xl sm:rounded-3xl p-6 sm:p-10 backdrop-blur-xl">
-          
+
           {/* 1. Datos Identificativos */}
           <section className="space-y-3">
             <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
@@ -114,7 +114,6 @@ export default function LegalNoticePage() {
               <strong>Empowering Humans</strong> no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.
             </p>
           </section>
-
           {/* 6. Enlaces a Terceros */}
           <section className="space-y-3">
             <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
