@@ -2,15 +2,39 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Send, AlertCircle } from "lucide-react";
 
 interface FormData {
   nombre: string;
   email: string;
+  comunidadAutonoma: string;
   tamanoEmpresa: string;
   aceptaPolitica: boolean;
 }
+
+const COMUNIDADES_AUTONOMAS = [
+  "Andalucía",
+  "Aragón",
+  "Asturias (Principado de)",
+  "Cantabria",
+  "Castilla-La Mancha",
+  "Castilla y León",
+  "Cataluña",
+  "Ceuta",
+  "Comunidad de Madrid",
+  "Comunidad Foral de Navarra",
+  "Comunitat Valenciana",
+  "Extremadura",
+  "Galicia",
+  "Illes Balears",
+  "Islas Canarias",
+  "La Rioja",
+  "Melilla",
+  "País Vasco",
+  "Región de Murcia",
+];
 
 export default function CTAForm() {
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -108,7 +132,7 @@ export default function CTAForm() {
               </div>
               <button
                 onClick={() => setShowFormModal(false)}
-                className="text-xs font-semibold text-zinc-400 hover:text-white px-2 py-1 rounded bg-zinc-900 border border-zinc-800"
+                className="text-xs font-semibold text-zinc-400 hover:text-white px-2 py-1 rounded bg-zinc-900 border border-zinc-800 cursor-pointer"
               >
                 ✕ Cerrar
               </button>
@@ -125,7 +149,7 @@ export default function CTAForm() {
                 </p>
                 <button
                   onClick={() => setIsSubmitted(false)}
-                  className="mt-2 text-xs font-semibold text-[#ff4d6d] hover:underline"
+                  className="mt-2 text-xs font-semibold text-[#ff4d6d] hover:underline cursor-pointer"
                 >
                   Enviar otra solicitud
                 </button>
@@ -180,40 +204,75 @@ export default function CTAForm() {
                   )}
                 </div>
 
-                <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">
-                    Tamaño de la empresa *
-                  </label>
-                  <select
-                    {...register("tamanoEmpresa", {
-                      required: "Selecciona el tamaño de empresa",
-                    })}
-                    className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#ff4d6d] transition-colors"
-                  >
-                    <option value="">Seleccionar...</option>
-                    <option value="1-10">1 - 10 empleados</option>
-                    <option value="11-50">11 - 50 empleados</option>
-                    <option value="51-200">51 - 200 empleados</option>
-                    <option value="200+">Más de 200 empleados</option>
-                  </select>
-                  {errors.tamanoEmpresa && (
-                    <span className="text-xs text-rose-400 mt-1 block">
-                      {errors.tamanoEmpresa.message}
-                    </span>
-                  )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div>
+                    <label className="block text-[11px] sm:text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">
+                      Comunidad Autónoma *
+                    </label>
+                    <select
+                      {...register("comunidadAutonoma", {
+                        required: "Selecciona tu Comunidad Autónoma",
+                      })}
+                      className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#ff4d6d] transition-colors"
+                    >
+                      <option value="">Seleccionar...</option>
+                      {COMUNIDADES_AUTONOMAS.map((comunidad) => (
+                        <option key={comunidad} value={comunidad}>
+                          {comunidad}
+                        </option>
+                      ))}
+                    </select>
+                    {errors.comunidadAutonoma && (
+                      <span className="text-xs text-rose-400 mt-1 block">
+                        {errors.comunidadAutonoma.message}
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] sm:text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">
+                      Tamaño de empresa *
+                    </label>
+                    <select
+                      {...register("tamanoEmpresa", {
+                        required: "Selecciona el tamaño de empresa",
+                      })}
+                      className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#ff4d6d] transition-colors"
+                    >
+                      <option value="">Seleccionar...</option>
+                      <option value="1-10">1 - 10 empleados</option>
+                      <option value="11-50">11 - 50 empleados</option>
+                      <option value="51-200">51 - 200 empleados</option>
+                      <option value="200+">Más de 200 empleados</option>
+                    </select>
+                    {errors.tamanoEmpresa && (
+                      <span className="text-xs text-rose-400 mt-1 block">
+                        {errors.tamanoEmpresa.message}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 pt-1">
+                {/* Casilla de aceptación RGPD explícita y desmarcada por defecto */}
+                <div className="flex items-start gap-2.5 pt-2">
                   <input
                     type="checkbox"
                     id="aceptaPolitica"
                     {...register("aceptaPolitica", {
-                      required: "Debes aceptar la política de privacidad",
+                      required: "Debes aceptar la Política de Privacidad para continuar",
                     })}
-                    className="mt-0.5 w-4 h-4 rounded bg-zinc-950 border-zinc-800 text-[#ff4d6d] focus:ring-[#ff4d6d] accent-[#ff4d6d]"
+                    className="mt-1 w-4 h-4 rounded bg-zinc-950 border-zinc-800 text-[#ff4d6d] focus:ring-[#ff4d6d] accent-[#ff4d6d] cursor-pointer"
                   />
                   <label htmlFor="aceptaPolitica" className="text-[11px] sm:text-xs text-zinc-400 leading-normal cursor-pointer">
-                    Acepto la Política de Privacidad para agendar la demo.
+                    He leído y acepto la{" "}
+                    <Link
+                      href="/privacidad"
+                      target="_blank"
+                      className="text-white underline hover:text-[#ff4d6d] font-medium"
+                    >
+                      Política de Privacidad
+                    </Link>{" "}
+                    para la gestión de mi solicitud de demostración.
                   </label>
                 </div>
                 {errors.aceptaPolitica && (
@@ -228,7 +287,7 @@ export default function CTAForm() {
                   className="w-full py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white bg-[#ff4d6d] hover:bg-[#e63956] transition-all duration-200 shadow-accent-glow cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
-                    "Enviando correo..."
+                    "Enviando solicitud..."
                   ) : (
                     <>
                       <span>Confirmar solicitud de demo</span>
@@ -236,6 +295,28 @@ export default function CTAForm() {
                     </>
                   )}
                 </button>
+
+                {/* Primera Capa Informativa del RGPD / AEPD */}
+                <div className="pt-3 border-t border-zinc-800/80 text-[10px] text-zinc-500 leading-relaxed space-y-1">
+                  <p className="font-semibold text-zinc-400">
+                    Información básica de protección de datos:
+                  </p>
+                  <p>
+                    <span className="text-zinc-400 font-medium">Responsable:</span> Empowering Humans.
+                  </p>
+                  <p>
+                    <span className="text-zinc-400 font-medium">Finalidad:</span> Tramitar su solicitud de demostración y gestionar el contacto comercial.
+                  </p>
+                  <p>
+                    <span className="text-zinc-400 font-medium">Legitimación:</span> Consentimiento del interesado.
+                  </p>
+                  <p>
+                    <span className="text-zinc-400 font-medium">Derechos:</span> Acceso, rectificación, supresión y otros detallados en nuestra{" "}
+                    <Link href="/privacidad" target="_blank" className="underline text-zinc-400 hover:text-white">
+                      Política de Privacidad
+                    </Link>.
+                  </p>
+                </div>
               </form>
             )}
           </motion.div>
@@ -245,3 +326,4 @@ export default function CTAForm() {
     </section>
   );
 }
+

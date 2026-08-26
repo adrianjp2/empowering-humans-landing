@@ -4,6 +4,7 @@ import nodemailer from "nodemailer";
 interface LeadPayload {
   nombre: string;
   email: string;
+  comunidadAutonoma: string;
   tamanoEmpresa: string;
   aceptaPolitica: boolean;
 }
@@ -11,10 +12,10 @@ interface LeadPayload {
 export async function POST(req: Request) {
   try {
     const body: LeadPayload = await req.json();
-    const { nombre, email, tamanoEmpresa, aceptaPolitica } = body;
+    const { nombre, email, comunidadAutonoma, tamanoEmpresa, aceptaPolitica } = body;
 
     // Validación básica de campos
-    if (!nombre || !email || !tamanoEmpresa) {
+    if (!nombre || !email || !tamanoEmpresa || !comunidadAutonoma) {
       return NextResponse.json(
         { error: "Todos los campos obligatorios deben ser completados." },
         { status: 400 }
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
     }
 
     const recipientEmail =
-      process.env.LEAD_NOTIFICATION_EMAIL || process.env.SMTP_USER || "info@empoweringhumans.es";
+      process.env.LEAD_NOTIFICATION_EMAIL || process.env.SMTP_USER || "empoweringhumans2026@gmail.com";
 
     const smtpHost = process.env.SMTP_HOST;
     const smtpPort = parseInt(process.env.SMTP_PORT || "587", 10);
@@ -86,6 +87,10 @@ export async function POST(req: Request) {
                 <span class="field-value"><a href="mailto:${email}" style="color: #ff4d6d; text-decoration: none;">${email}</a></span>
               </div>
               <div class="field-row">
+                <span class="field-label">📍 Comunidad Autónoma:</span>
+                <span class="field-value" style="color: #ff4d6d;">${comunidadAutonoma}</span>
+              </div>
+              <div class="field-row">
                 <span class="field-label">🏢 Tamaño de empresa:</span>
                 <span class="field-value">${tamanoEmpresa} empleados</span>
               </div>
@@ -99,7 +104,7 @@ export async function POST(req: Request) {
               </div>
             </div>
             <p style="font-size: 13px; color: #a1a1aa; line-height: 1.5; margin-bottom: 0;">
-              💡 <strong>Acción recomendada:</strong> Contactar con el cliente en menos de 2 horas laborables para maximizar la tasa de conversión.
+              💡 <strong>Acción recomendada:</strong> Contactar con el cliente en menos de 2 horas laborables para coordinar la demo online o presencial en ${comunidadAutonoma}.
             </p>
           </div>
           <div class="footer">
@@ -126,8 +131,8 @@ export async function POST(req: Request) {
         from: smtpFrom,
         to: recipientEmail,
         replyTo: email,
-        subject: `🎯 Nuevo Lead Demo: ${nombre} (${tamanoEmpresa} emp.)`,
-        text: `Nuevo lead interesado en Empowering Humans:\n\nNombre: ${nombre}\nEmail: ${email}\nTamaño empresa: ${tamanoEmpresa} empleados\nFecha: ${fechaEnvio}`,
+        subject: `🎯 Nuevo Lead Demo: ${nombre} (${comunidadAutonoma} - ${tamanoEmpresa} emp.)`,
+        text: `Nuevo lead interesado en Empowering Humans:\n\nNombre: ${nombre}\nEmail: ${email}\nComunidad Autónoma: ${comunidadAutonoma}\nTamaño empresa: ${tamanoEmpresa} empleados\nFecha: ${fechaEnvio}`,
         html: htmlTemplate,
       });
 
@@ -144,6 +149,7 @@ export async function POST(req: Request) {
     console.log("📨 [SIMULACIÓN LEAD RECIBIDO - CONFIGURA SMTP EN .env.local]");
     console.log(`👤 Nombre: ${nombre}`);
     console.log(`✉️ Email: ${email}`);
+    console.log(`📍 Comunidad Autónoma: ${comunidadAutonoma}`);
     console.log(`🏢 Tamaño Empresa: ${tamanoEmpresa}`);
     console.log(`🎯 Destinatario previsto: ${recipientEmail}`);
     console.log("-------------------------------------------------------");
@@ -162,3 +168,4 @@ export async function POST(req: Request) {
     );
   }
 }
+
