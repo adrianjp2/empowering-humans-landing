@@ -1,11 +1,11 @@
 export default function TickerBanner() {
   const items = [
-    "-70% tiempo administrativo",
-    "100% cumplimiento legal",
-    "10+ módulos integrados",
-    "24/7 acceso cloud",
-    "RGPD garantizado",
-    "0 papel",
+    "Menos carga administrativa en RR.HH.",
+    "Diseñado para la normativa laboral española",
+    "12 herramientas en una plataforma",
+    "24/7 acceso cloud desde web y móvil",
+    "RGPD y auditoría inmutable",
+    "Gestión sin papel",
   ];
 
   return (
@@ -19,7 +19,10 @@ export default function TickerBanner() {
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-8 justify-around min-w-full text-xs sm:text-sm font-medium text-zinc-400" aria-hidden="true">
+        <div
+          className="flex items-center gap-8 justify-around min-w-full text-xs sm:text-sm font-medium text-zinc-400"
+          aria-hidden="true"
+        >
           {items.map((item, idx) => (
             <div key={`dup-${idx}`} className="flex items-center gap-8">
               <span className="hover:text-white transition-colors">{item}</span>

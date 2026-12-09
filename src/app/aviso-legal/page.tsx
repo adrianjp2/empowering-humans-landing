@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Footer from "@/components/shared/Footer";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata = {
   title: "Aviso Legal - Empowering Humans",
@@ -61,11 +62,13 @@ export default function LegalNoticePage() {
               En cumplimiento del artículo 10 de la <strong>Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE)</strong>, se informa a los usuarios de los datos identificativos del responsable del sitio web:
             </p>
             <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-2 text-xs sm:text-sm text-zinc-300">
-              <p><strong className="text-white">Denominación social / Titular:</strong> Empowering Humans [Sociedad en proceso de constitución / Datos definitivos en trámite]</p>
-              <p><strong className="text-white">NIF / CIF:</strong> [Pendiente de asignación definitiva]</p>
-              <p><strong className="text-white">Domicilio:</strong> España</p>
-              <p><strong className="text-white">Correo electrónico de contacto:</strong> <a href="mailto:empoweringhumans2026@gmail.com" className="text-[#ff4d6d] hover:underline">empoweringhumans2026@gmail.com</a></p>
-              <p><strong className="text-white">Actividad:</strong> Desarrollo y prestación de software SaaS de gestión de Recursos Humanos, fichajes, turnos, contratos y vacaciones.</p>
+              <p><strong className="text-white">Denominación social / Titular:</strong> {SITE_CONFIG.legal.companyLegalName}</p>
+              <p><strong className="text-white">NIF / CIF:</strong> {SITE_CONFIG.legal.cif}</p>
+              <p><strong className="text-white">Domicilio social:</strong> {SITE_CONFIG.legal.address}</p>
+              <p><strong className="text-white">Datos registrales:</strong> {SITE_CONFIG.legal.registry}</p>
+              <p><strong className="text-white">Correo electrónico de contacto:</strong> <a href={`mailto:${SITE_CONFIG.legal.contactEmail}`} className="text-[#ff4d6d] hover:underline">{SITE_CONFIG.legal.contactEmail}</a></p>
+              <p><strong className="text-white">Dominio web:</strong> {SITE_CONFIG.siteUrl}</p>
+              <p><strong className="text-white">Actividad:</strong> Desarrollo y prestación de software SaaS de gestión de Recursos Humanos, control horario, expedientes y firma documental.</p>
             </div>
           </section>
 
