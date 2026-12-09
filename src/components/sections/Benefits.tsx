@@ -79,7 +79,7 @@ export default function Benefits() {
             {/* Fila Superior Derecha: 02 y 03 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
               
-              {/* Tarjeta 02: -70% tiempo admin */}
+              {/* Tarjeta 02: Menos carga administrativa */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -90,14 +90,14 @@ export default function Benefits() {
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-3 sm:mb-6">
                     <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
-                      -70% tiempo admin
+                      Menos carga administrativa
                     </h3>
                     <span className="text-3xl sm:text-5xl font-extrabold text-zinc-600 font-mono flex-shrink-0">
                       02
                     </span>
                   </div>
                   <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed">
-                    Automatiza lo repetitivo y recupera horas para tu equipo.
+                    Automatiza tareas repetitivas de fichajes y documentación y devuelve horas clave a tu equipo.
                   </p>
                 </div>
               </motion.div>
