@@ -8,7 +8,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 
 const NAV_LINKS = [
   { href: "#modulos", label: "Módulos" },
-  { href: "#precios", label: "Precios" },
+  { href: "#precios", label: "Planes" },
   { href: "#quienes-somos", label: "Quiénes somos" },
   { href: "#faq", label: "FAQ" },
 ];
