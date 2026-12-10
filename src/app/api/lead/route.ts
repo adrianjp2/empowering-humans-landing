@@ -33,7 +33,7 @@ export async function POST(req: Request) {
     const recipientEmail =
       process.env.LEAD_NOTIFICATION_EMAIL ||
       process.env.SMTP_USER ||
-      "hola@empoweringhumans.es";
+      "empoweringhumans2026@gmail.com";
 
     const smtpHost = process.env.SMTP_HOST;
     const smtpPort = parseInt(process.env.SMTP_PORT || "587", 10);

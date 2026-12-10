@@ -53,7 +53,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="#precios" className="hover:text-white transition-colors">
-                  Planes y precios
+                  Planes
                 </Link>
               </li>
               <li>

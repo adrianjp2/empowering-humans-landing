@@ -64,12 +64,15 @@ export default function LegalNoticePage() {
             <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-2 text-xs sm:text-sm text-zinc-300">
               <p><strong className="text-white">Denominación social / Titular:</strong> {SITE_CONFIG.legal.companyLegalName}</p>
               <p><strong className="text-white">NIF / CIF:</strong> {SITE_CONFIG.legal.cif}</p>
-              <p><strong className="text-white">Domicilio social:</strong> {SITE_CONFIG.legal.address}</p>
+              <p><strong className="text-white">Domicilio social y fiscal:</strong> {SITE_CONFIG.legal.address}</p>
               <p><strong className="text-white">Datos registrales:</strong> {SITE_CONFIG.legal.registry}</p>
               <p><strong className="text-white">Correo electrónico de contacto:</strong> <a href={`mailto:${SITE_CONFIG.legal.contactEmail}`} className="text-[#ff4d6d] hover:underline">{SITE_CONFIG.legal.contactEmail}</a></p>
-              <p><strong className="text-white">Dominio web:</strong> {SITE_CONFIG.siteUrl}</p>
+              <p><strong className="text-white">Teléfono de contacto:</strong> <a href={SITE_CONFIG.contact.phoneHref} className="text-[#ff4d6d] hover:underline">{SITE_CONFIG.contact.phoneDisplay}</a></p>
               <p><strong className="text-white">Actividad:</strong> Desarrollo y prestación de software SaaS de gestión de Recursos Humanos, control horario, expedientes y firma documental.</p>
             </div>
+            <p className="text-xs text-zinc-400 italic">
+              Nota: Los datos societarios, fiscales, registrales y el dominio definitivo se completarán en este apartado una vez formalizada la constitución de la sociedad.
+            </p>
           </section>
 
           {/* 2. Objeto y Ámbito de Aplicación */}

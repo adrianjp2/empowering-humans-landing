@@ -15,14 +15,14 @@ export default function Pricing() {
         {/* Encabezado */}
         <div className="text-left sm:text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <span className="inline-block px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs font-bold text-[#ff4d6d] tracking-wider uppercase mb-3.5 sm:mb-4">
-            Planes y Precios
+            Planes
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
             Planes flexibles que crecen con tu plantilla.
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Sin costes ocultos ni permanencias forzosas. Elige el plan que mejor
-            encaje con el tamaño de tu empresa o pídenos un presupuesto a medida.
+            Cuéntanos cómo es tu empresa y te preparamos una propuesta adaptada
+            al tamaño de tu equipo y a tus necesidades operativas.
           </p>
         </div>
 
@@ -59,14 +59,11 @@ export default function Pricing() {
                   </span>
                 </div>
 
-                {/* Precio */}
+                {/* Modalidad de presupuesto */}
                 <div className="mb-4 pb-5 border-b border-white/[0.08]">
                   <div className="flex items-baseline gap-1.5 flex-wrap">
-                    <span className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                    <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                       {plan.priceLabel}
-                    </span>
-                    <span className="text-xs sm:text-sm text-zinc-400">
-                      {plan.priceSuffix}
                     </span>
                   </div>
                   <p className="text-xs font-semibold text-[#ff4d6d] mt-2">
@@ -112,8 +109,7 @@ export default function Pricing() {
         </div>
 
         <p className="text-center text-xs text-zinc-500 mt-8">
-          Precios orientativos sin IVA. Descuentos disponibles por contratación
-          anual y volumen de empleados.
+          Propuestas personalizadas sin compromiso según el número de empleados y sedes de tu empresa.
         </p>
       </div>
     </section>

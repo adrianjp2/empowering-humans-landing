@@ -66,7 +66,7 @@ export default function Hero() {
                 href="#precios"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-2xl text-sm sm:text-base font-semibold text-white bg-[#26242c]/90 hover:bg-[#312f38] border border-zinc-700/50 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] backdrop-blur-md text-center"
               >
-                Ver planes y precios
+                Ver planes
               </Link>
             </div>
 
