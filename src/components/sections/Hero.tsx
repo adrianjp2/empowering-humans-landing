@@ -117,11 +117,10 @@ export default function Hero() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActivePreview(tab.id)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                        activePreview === tab.id
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${activePreview === tab.id
                           ? "bg-[#ff4d6d] text-white shadow-sm"
                           : "text-zinc-400 hover:text-white"
-                      }`}
+                        }`}
                     >
                       {tab.label}
                     </button>
@@ -136,7 +135,7 @@ export default function Hero() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">
-                          Panel Admin RR.HH. · MCI Finance S.L.
+                          Panel Admin RR.HH. · Empresa Demo
                         </p>
                         <h2 className="text-sm sm:text-base font-bold text-white">
                           Control horario y auditoría del día
@@ -217,11 +216,10 @@ export default function Hero() {
                             {row.mark}
                           </span>
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 border ${
-                              row.ok
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 border ${row.ok
                                 ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
                                 : "bg-rose-500/15 text-[#ff4d6d] border-rose-500/30"
-                            }`}
+                              }`}
                           >
                             {row.status}
                           </span>
@@ -337,9 +335,9 @@ export default function Hero() {
                         Empresas recientes
                       </p>
                       {[
-                        { company: "MCI Finance S.L.", plan: "Enterprise", emp: "102 emp.", state: "Activa" },
-                        { company: "Grupo Meridiano S.A.", plan: "Pro", emp: "84 emp.", state: "Activa" },
-                        { company: "Norte Salud S.L.", plan: "Starter", emp: "32 emp.", state: "Prueba" },
+                        { company: "Empresa Demo Norte S.L.", plan: "Enterprise", emp: "102 emp.", state: "Activa" },
+                        { company: "Empresa Demo Centro S.A.", plan: "Pro", emp: "84 emp.", state: "Activa" },
+                        { company: "Empresa Demo Sur S.L.", plan: "Starter", emp: "32 emp.", state: "Prueba" },
                       ].map((t) => (
                         <div key={t.company} className="flex items-center justify-between text-xs py-1">
                           <span className="font-semibold text-zinc-100">{t.company}</span>
